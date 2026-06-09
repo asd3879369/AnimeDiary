@@ -6,35 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
         window.lucide.createIcons();
     }
 
-    // 2. 設定與自動解析 GitHub 資訊
-    // 預設手動設定 (若非託管於 GitHub Pages 時的備用方案)
-    const DEFAULT_CONFIG = {
-        username: 'your-github-username',
-        repo: 'tracker',
-        installerFilename: 'Setup_追番日記.exe'
-    };
-
-    let gitInfo = { ...DEFAULT_CONFIG };
-
-    // 解析當前 URL 是否為 GitHub Pages (例如: username.github.io/repo/)
-    const hostname = window.location.hostname;
-    const pathname = window.location.pathname;
-
-    if (hostname.includes('.github.io')) {
-        const username = hostname.split('.')[0];
-        // 去除前後斜線並取得第一段路徑作為 repo 名稱
-        const pathSegments = pathname.split('/').filter(s => s.length > 0);
-        if (pathSegments.length > 0) {
-            gitInfo.username = username;
-            gitInfo.repo = pathSegments[0];
-        }
-    }
-
-    // 建立動態下載連結
-    // 優先指向 GitHub Releases 最新版本下載
-    const githubReleaseUrl = `https://github.com/${gitInfo.username}/${gitInfo.repo}/releases/latest/download/${gitInfo.installerFilename}`;
-    // 本地測試時的備用相對連結
-    const localFallbackUrl = `https://raw.githubusercontent.com/${gitInfo.username}/${gitInfo.repo}/main/dist/${gitInfo.installerFilename}`;
+    // 2. 設定 GitHub 安裝檔下載連結 (指向指定的 v1.0.0 版本安裝檔)
+    const githubReleaseUrl = 'https://github.com/asd3879369/AnimeDiary/releases/download/v1.0.0/Setup_.exe';
 
     // 3. 作業系統偵測與下載按鈕優化
     const downloadBtn = document.getElementById('primary-download-btn');
@@ -83,11 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 額外下載管道 (原始檔案下載備用)
-    const fallbackDownloadBtn = document.getElementById('secondary-download-btn');
-    if (fallbackDownloadBtn) {
-        fallbackDownloadBtn.href = `https://github.com/${gitInfo.username}/${gitInfo.repo}`;
-    }
+
 
     // 4. Navbar 滾動視覺效果
     const navbar = document.querySelector('.navbar');

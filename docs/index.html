@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO 優化標籤 -->
+    <title>追番日記 | 個人專屬的動漫與影劇追劇進度管理器</title>
+    <meta name="description" content="追番日記 (AnimeDiary) 是一款專為動漫愛好者設計的輕量級桌面追劇管理器。支援離線儲存、自訂分類顏色，並能自動同步 Bangumi.tv 的作品評分與更新時間，讓您的追番生活井然有序。">
+    <meta name="keywords" content="追番日記, 追劇管理器, 動漫管理, 追番清單, Bangumi同步, 桌面應用程式, 追劇筆記, 開源軟體">
+    
+    <!-- Open Graph 社群分享標籤 -->
+    <meta property="og:title" content="追番日記 | 個人專屬的動漫與影劇追劇進度管理器">
+    <meta property="og:description" content="專為動漫愛好者設計的輕量級桌面追劇管理器。離線優先、簡潔美觀，自動同步 Bangumi 資料，讓您的追番生活井然有序。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/hero-showcase.png">
+    
+    <!-- Favicon 網頁圖標 -->
+    <link rel="icon" type="image/x-icon" href="assets/logo.ico">
+    
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- 本地樣式表 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo" id="nav-logo-link">
+                <img src="assets/logo.ico" alt="追番日記 Logo" style="width: 28px; height: 28px; object-fit: contain;">
+                <span>追番日記</span>
+            </a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#features">功能特色</a></li>
+                <li><a href="#installation">安裝指南</a></li>
+                <li><a href="#faq">常見問題</a></li>
+                <li><a href="https://github.com" target="_blank" class="btn btn-secondary" style="padding: 0.4rem 1.2rem; font-size: 0.85rem;" id="nav-github-link"><i data-lucide="github" style="width: 14px; height: 14px;"></i> GitHub</a></li>
+            </ul>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="切換選單">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 英雄首頁區 -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                <span>全新桌面版 v1.0.0 正式發布</span>
+            </div>
+            
+            <h1 class="hero-title">追番日記，記錄你的二次元軌跡</h1>
+            
+            <p class="hero-subtitle">
+                專為動漫愛好者設計的輕量級追劇管理器。離線第一、簡潔美觀，自動同步 Bangumi 資料，讓您的追劇生活井然有序。
+            </p>
+            
+            <div class="hero-actions">
+                <div>
+                    <a id="primary-download-btn" class="btn btn-primary" href="#">
+                        <i data-lucide="download"></i> 
+                        下載 Windows 安裝檔 (.exe)
+                    </a>
+                    <span id="os-detection-badge" class="os-badge">正在偵測您的作業系統...</span>
+                </div>
+                <div>
+                    <a id="secondary-download-btn" class="btn btn-secondary" target="_blank" href="#">
+                        <i data-lucide="github"></i> 
+                        瀏覽原始碼
+                    </a>
+                </div>
+            </div>
+            
+            <!-- App Mockup 圖片展示 -->
+            <div class="hero-mockup-wrapper">
+                <img src="assets/hero-showcase.png" alt="追番日記 應用程式介面展示" id="hero-mockup-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- 功能特色區塊 -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title-wrap reveal">
+                <span class="section-label">Features</span>
+                <h2 class="section-title">強大且純粹的追番體驗</h2>
+                <p class="section-subtitle">沒有繁雜的廣告與社群干擾，專注於記錄您的每一部作品</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- 特色 1 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <i data-lucide="globe"></i>
+                    </div>
+                    <h3>Bangumi.tv 資料同步</h3>
+                    <p>輸入動漫標題即可一鍵連動日本知名動漫資料庫 Bangumi.tv，自動搜尋並獲取更新日期、總集數以及社群評分，省去繁瑣的手動輸入。</p>
+                </div>
+                
+                <!-- 特色 2 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3>離線優先與隱私安全</h3>
+                    <p>所有資料皆以純文字（TXT）與 JSON 格式儲存於您的本地電腦。您的隱私百分之百屬於您，即使沒有網路也能照常瀏覽與編輯。</p>
+                </div>
+                
+                <!-- 特色 3 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <i data-lucide="palette"></i>
+                    </div>
+                    <h3>自訂分類與主題色彩</h3>
+                    <p>支援自由新增、刪除或重新命名分類（如：國漫、日漫、美劇）。您可以為每個分類指定專屬的標籤顏色，讓視覺清爽且富於條理。</p>
+                </div>
+                
+                <!-- 特色 4 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <i data-lucide="layout-grid"></i>
+                    </div>
+                    <h3>卡片網格與表格雙視角</h3>
+                    <p>提供視覺張力十足的「卡片網格」視角（適合瀏覽海報及進度條）與高效緊湊的「精簡表格」視角（適合快速排序與搜尋），一鍵隨心切換。</p>
+                </div>
+                
+                <!-- 特色 5 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <i data-lucide="edit-3"></i>
+                    </div>
+                    <h3>詳細進度與觀後筆記</h3>
+                    <p>內建精準的進度計數器，提供增減按鈕與進度百分比條。您可以為每部作品撰寫專屬的追劇心得筆記、設定 1-5 星個人評分與播放連結。</p>
+                </div>
+                
+                <!-- 特色 6 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+                    <h3>純文字直接相容</h3>
+                    <p>資料檔採用極簡的文字格式（例如 `[005] 吞噬星空`）。這意味著您甚至可以直接用記事本開啟並修改檔案，程式會完美解析，絕不鎖定您的資料。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 安裝指南區塊 -->
+    <section class="steps" id="installation">
+        <div class="container">
+            <div class="section-title-wrap reveal">
+                <span class="section-label">Installation</span>
+                <h2 class="section-title">三步快速開啟追番之旅</h2>
+                <p class="section-subtitle">專為 Windows 平台打包，綠色輕量，解壓即用</p>
+            </div>
+            
+            <div class="steps-grid">
+                <!-- 步驟 1 -->
+                <div class="step-card reveal">
+                    <span class="step-number">01</span>
+                    <h3><i data-lucide="download-cloud" style="color: var(--primary);"></i> 下載安裝程式</h3>
+                    <p>點擊頁首的「下載安裝檔」按鈕，獲取經過打包的 Windows Installer 壓縮檔或執行檔 `Setup_追番日記.exe`。</p>
+                </div>
+                
+                <!-- 步驟 2 -->
+                <div class="step-card reveal">
+                    <span class="step-number">02</span>
+                    <h3><i data-lucide="shield-alert" style="color: var(--accent);"></i> 執行安裝</h3>
+                    <p>雙擊安裝包，依照指示安裝至您的個人目錄。若遇到 SmartScreen 警告，請參考下方 FAQ 的安全說明放行。</p>
+                </div>
+                
+                <!-- 步驟 3 -->
+                <div class="step-card reveal">
+                    <span class="step-number">03</span>
+                    <h3><i data-lucide="play" style="color: #10b981;"></i> 啟動並記錄</h3>
+                    <p>安裝完成後雙擊桌面的「追番日記」圖示啟動。即可開始新增作品、點擊同步 Bangumi 資訊，並享受流暢的追劇記錄！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常見問題區塊 -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title-wrap reveal">
+                <span class="section-label">F.A.Q</span>
+                <h2 class="section-title">常見問題解答</h2>
+                <p class="section-subtitle">解決您在使用或安裝過程中的所有疑慮</p>
+            </div>
+            
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        <span>這個軟體是免費的嗎？需要註冊帳號嗎？</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            是的！「追番日記」是一款完全免費且開源的專案。我們不收集任何個人隱私，也不需要註冊任何帳號。下載後即可直接在本地執行使用。
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        <span>為什麼安裝時 Windows 會跳出「未知的發行商」或 SmartScreen 警告？</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            因為本程式使用 PyInstaller 將 Python 腳本打包為個別的 `.exe` 檔，且開源專案<b>沒有購買昂貴的微軟數位憑證授權（Code Signing Certificate）</b>。這會導致 Windows 系統預設將其標記為「未知發行商」並攔截。<br><br>
+                            這純粹是安全防護機制的誤判。您可以放心點擊<b>「其他資訊」</b>，然後選擇<b>「仍要執行」</b>。本軟體代碼完全開源在 GitHub 上，您可以自由審查，絕無惡意程式。
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        <span>如果我想換電腦，我的追劇資料該怎麼備份與轉移？</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            備份非常簡單！本軟體將您的所有作品清單存在 <b>`追番日記.txt`</b> 中，並將您的詳細資訊（如評分、備註心得等）存在 <b>`tracker_metadata.json`</b> 中。這兩個檔案位於軟體同級目錄或指定的資料夾下。轉移電腦時，您只需要將這兩個檔案拷貝到新電腦的對應目錄下，軟體就能自動載入您所有的歷史紀錄。
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        <span>我可以直接編輯 `追番日記.txt` 嗎？格式是什麼？</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            可以！這也是「追番日記」的一大特色。該文字檔採用人類可讀的直覺結構，例如：
+                            <span class="step-code">
+                                動漫:<br>
+                                [012] 進擊的巨人 -- 更新中<br>
+                                [024] 鬼滅之刃 (完) -- 已完結
+                            </span>
+                            只要格式維持 `[集數] 作品名稱 -- 備註`，您可以使用任何文字編輯器（如 Notepad++、VS Code）直接修改並存檔，程式在下一次啟動或點擊重新整理時會自動識別並重新載入。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo-box">
+                        <img src="assets/logo.ico" alt="追番日記" style="width: 24px; height: 24px; object-fit: contain;">
+                        <span>追番日記</span>
+                    </div>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.6;">
+                        一個乾淨、極簡、高隱私的個人影劇追番管理器。不託管數據，完全離線使用，支援 Bangumi api。
+                    </p>
+                </div>
+                
+                <div class="footer-links-group">
+                    <div class="footer-links">
+                        <h4>導覽連結</h4>
+                        <ul>
+                            <li><a href="#features">功能特色</a></li>
+                            <li><a href="#installation">安裝說明</a></li>
+                            <li><a href="#faq">常見問題</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>開發者</h4>
+                        <ul>
+                            <li><a href="https://github.com" target="_blank">GitHub 專案</a></li>
+                            <li><a href="#faq">回報問題 (Issues)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 追番日記 (AnimeDiary). 保留所有權利。</p>
+                <div class="footer-tech-badge">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">pywebview</span>
+                    <span class="tech-tag">HTML5 & CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 行動版選單開關 JS -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            if (window.lucide) window.lucide.createIcons();
+        });
+
+        // 點擊選單連結後自動收合選單
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.setAttribute('data-lucide', 'menu');
+                if (window.lucide) window.lucide.createIcons();
+            });
+        });
+    </script>
+    
+    <!-- 引入互動腳本 -->
+    <script src="app.js"></script>
+</body>
+</html>
